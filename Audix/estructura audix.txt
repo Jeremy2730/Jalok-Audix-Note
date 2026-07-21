@@ -1,0 +1,59 @@
+Desktop/project_Audix/
+        │
+        ├── venv/
+        │    │
+        │    ├── Include/
+        │    │
+        │    ├── Lib/ 
+        │    │    ├── site-packages/ 
+        │    │ 
+        │    │ 
+        │    ├── Scripts/ 
+        │    │ 
+        │    │ 
+        │    ├── .gitignore
+        │    │
+        │    │
+        │    ├── pyvenv.cfg
+        │
+        │
+        ├── audix/
+            │
+            ├── core/
+            │   ├── __init__.py 
+            │   ├── audix_core.py    # cerebro básico
+            │   └── paths.py
+            │
+            ├── ldata/
+            │   └── memory/
+            │
+            ├── listener/
+            │   ├── __init__.py 
+            │   └── mic_listener.py  # (vacío por ahora)
+            │
+            ├── memory/
+            │   ├── __init__.py 
+            │   ├── daily_log.py      # crear/append logs diarios
+            │   ├── indexer.py 
+            │   ├── recall.py         # búsqueda simple 
+            │   └── reflect.py        # (stub por ahora) 
+            │
+            ├── storage/
+            │   ├── __init__.py 
+            │   └── storage.py       # guardar texto
+            │
+            ├── transcriber/
+            │   ├── __init__.py 
+            │   └── stt_engine.py    # (vacío por ahora)
+            │
+            │
+            ├── __init__.py
+            ├── __main__.py
+            ├── main.py
+            ├── README.md
+            └── test_mic.py
+
+        ├── __init__.py
+        ├── requirements.txt
+
+     

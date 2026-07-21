@@ -1,0 +1,143 @@
+dependencias:
+
+pip install faster-whisper sounddevice numpy
+pip install faster-whisper torch
+
+
+python -m Audix              -----ejecutar
+
+
+activasr el venv
+
+PS C:\Users\ADMIN> cd Desktop\project_Audix
+PS C:\Users\ADMIN\Desktop\project_Audix> .\.venv\Scripts\Activate.ps1
+
+cd Audix
+python test_mic.py
+
+
+-----arquitectura-----
+
+                    AUDIX
+                      │
+                      ▼
+                 AudixCore
+                      │
+     ┌────────────────┼────────────────┐
+     │                │                │
+     ▼                ▼                ▼
+MicListener      STTEngine        Storage
+     │                │
+     ▼                ▼
+ Micrófono        Whisper
+
+
+ ------arquitectura futura-------
+
+                      main.py
+                        │
+                        ▼
+                  AudixCore
+                        │
+                        ▼
+                 TranscriptionSession
+                        │
+        ┌───────────────┴───────────────┐
+        │                               │
+        ▼                               ▼
+  MicListener                     STTEngine
+        │                               │
+        ▼                               ▼
+     Audio WAV                     Texto
+                        │
+                        ▼
+                 NotesStorage
+
+
+-------objetivo-----
+
+Usuario habla
+      │
+      ▼
+MicListener
+      │
+      ▼
+Audio (.wav)
+      │
+      ▼
+STTEngine
+      │
+      ▼
+Texto
+      │
+      ├──────────────► Pantalla
+      │
+      ▼
+NotesStorage
+      │
+      ▼
+Archivo .txt
+
+
+
+
+-------nuevo flujo-------
+
+main.py
+      │
+      ▼
+AudixCore.start()
+      │
+      ▼
+MicListener.record()
+      │
+      ▼
+audio.wav
+      │
+      ▼
+STTEngine.transcribe()
+      │
+      ▼
+texto
+      │
+      ▼
+NotesStorage.save()
+      │
+      ▼
+print(texto)
+
+
+
+FASE FUTURA
+
+Grabación manual.
+
+El usuario decide cuándo comenzar y cuándo finalizar
+la captura de audio mediante un botón en pantalla.
+
+Flujo esperado:
+
+Botón "Grabar"
+        │
+        ▼
+Capturar audio
+        │
+        ▼
+Botón "Detener"
+        │
+        ▼
+Transcribir
+        │
+        ▼
+Mostrar texto
+        │
+        ▼
+Guardar nota
+
+Inspiración:
+- WhatsApp
+- Grabadora de voz de Windows
+
+Objetivo:
+Dar al usuario el control completo sobre la grabación 
+y evitar capturas automáticas continuas.
