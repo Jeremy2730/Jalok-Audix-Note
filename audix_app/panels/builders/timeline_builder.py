@@ -25,6 +25,12 @@ AudixFacade.
 
 import customtkinter as ctk
 
+from audix_app.ui_theme import (
+    palette,
+    fonts,
+    dimensions
+)
+
 
 class TimelineBuilder:
 
@@ -134,15 +140,21 @@ class TimelineBuilder:
         """
 
         self.panel.timeline_progress = ctk.CTkProgressBar(
-            self.panel.timeline_frame
+            self.panel.timeline_frame,
+            progress_color=palette.ACCENT,
+            fg_color=palette.BORDER,
+            corner_radius=dimensions.TIMELINE_RADIUS
         )
 
         self.panel.timeline_progress.grid(
             row=0,
             column=1,
             sticky="ew",
-            padx=(0, 10),
-            pady=8
+            padx=(
+                0,
+                dimensions.SPACING_MD
+            ),
+            pady=dimensions.SPACING_SM
         )
 
         self.panel.timeline_progress.set(0)
@@ -188,15 +200,20 @@ class TimelineBuilder:
         self.panel.timer_label = ctk.CTkLabel(
             self.panel.timeline_frame,
             text="00:00",
-            width=60,
-            anchor="w"
+            width=dimensions.TIMER_WIDTH,
+            anchor="w",
+            font=fonts.TIMER,
+            text_color=palette.TEXT_PRIMARY
         )
 
         self.panel.timer_label.grid(
             row=0,
             column=0,
-            padx=(10, 10),
-            pady=8,
+            padx=(
+                dimensions.SPACING_MD,
+                dimensions.SPACING_MD
+            ),
+            pady=dimensions.SPACING_SM,
             sticky="w"
         )
 

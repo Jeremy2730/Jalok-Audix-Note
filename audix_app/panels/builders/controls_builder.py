@@ -31,6 +31,12 @@ AudixPanel y AudixController.
 
 import customtkinter as ctk
 
+from audix_app.ui_theme import (
+    palette,
+    fonts,
+    dimensions
+)
+
 
 class ControlsBuilder:
 
@@ -110,15 +116,20 @@ class ControlsBuilder:
         self.panel.pause_button = ctk.CTkButton(
             self.panel.controls_frame,
             text="⏸",
-            width=60,
-            height=60
+            width=dimensions.SECONDARY_BUTTON_SIZE,
+            height=dimensions.SECONDARY_BUTTON_SIZE,
+            corner_radius=dimensions.SECONDARY_BUTTON_RADIUS,
+            fg_color=palette.BUTTON_SECONDARY,
+            hover_color=palette.BUTTON_SECONDARY_HOVER,
+            text_color=palette.BUTTON_TEXT,
+            font=fonts.BUTTON
         )
 
         self.panel.pause_button.grid(
             row=0,
             column=1,
-            padx=8,
-            pady=10
+            padx=dimensions.SPACING_SM,
+            pady=dimensions.SPACING_MD
         )
 
 
@@ -131,15 +142,20 @@ class ControlsBuilder:
         self.panel.record_button = ctk.CTkButton(
             self.panel.controls_frame,
             text="🎤",
-            width=60,
-            height=60
+            width=dimensions.PRIMARY_BUTTON_SIZE,
+            height=dimensions.PRIMARY_BUTTON_SIZE,
+            corner_radius=dimensions.PRIMARY_BUTTON_RADIUS,
+            fg_color=palette.BUTTON_PRIMARY,
+            hover_color=palette.BUTTON_PRIMARY_HOVER,
+            text_color=palette.BUTTON_TEXT,
+            font=fonts.BUTTON
         )
 
         self.panel.record_button.grid(
             row=0,
             column=2,
-            padx=8,
-            pady=10
+            padx=dimensions.SPACING_SM,
+            pady=dimensions.SPACING_MD
         )
 
 
@@ -152,15 +168,20 @@ class ControlsBuilder:
         self.panel.stop_button = ctk.CTkButton(
             self.panel.controls_frame,
             text="⏹",
-            width=60,
-            height=60
+            width=dimensions.SECONDARY_BUTTON_SIZE,
+            height=dimensions.SECONDARY_BUTTON_SIZE,
+            corner_radius=dimensions.SECONDARY_BUTTON_RADIUS,
+            fg_color=palette.BUTTON_SECONDARY,
+            hover_color=palette.BUTTON_SECONDARY_HOVER,
+            text_color=palette.BUTTON_TEXT,
+            font=fonts.BUTTON
         )
 
         self.panel.stop_button.grid(
             row=0,
             column=3,
-            padx=8,
-            pady=10
+            padx=dimensions.SPACING_SM,
+            pady=dimensions.SPACING_MD
         )
 
 

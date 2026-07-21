@@ -23,6 +23,12 @@ AudixPanel.
 """
 
 import customtkinter as ctk
+from audix_app.ui_theme import (
+    palette,
+    fonts,
+    dimensions
+)
+
 
 class StatusBuilder:
 
@@ -80,17 +86,20 @@ class StatusBuilder:
 
         self.panel.status_indicator = ctk.CTkFrame(
             self.panel.status_frame,
-            width=14,
-            height=14,
-            corner_radius=7,
-            fg_color="green"
+            width=dimensions.STATUS_INDICATOR_SIZE,
+            height=dimensions.STATUS_INDICATOR_SIZE,
+            corner_radius=dimensions.STATUS_INDICATOR_RADIUS,
+            fg_color=palette.STATUS_IDLE
         )
 
         self.panel.status_indicator.grid(
             row=0,
             column=0,
-            padx=(15, 10),
-            pady=10
+            padx=(
+                dimensions.SPACING_LG,
+                dimensions.SPACING_SM
+            ),
+            pady=dimensions.SPACING_SM
         )
 
         self.panel.status_indicator.grid_propagate(False)
@@ -103,14 +112,16 @@ class StatusBuilder:
         self.panel.status_label = ctk.CTkLabel(
             self.panel.status_frame,
             text="Estado: Listo",
-            anchor="w"
+            anchor="w",
+            font=fonts.STATUS,
+            text_color=palette.STATUS_IDLE
         )
 
         self.panel.status_label.grid(
             row=0,
             column=1,
             sticky="w",
-            pady=10
+            pady=dimensions.SPACING_SM
         )
 
 
@@ -124,6 +135,10 @@ class StatusBuilder:
         self.panel.status_label.configure(
             text=text,
             text_color=color
+        )
+
+        self.panel.status_indicator.configure(
+            fg_color=color
         )
 
 
@@ -144,7 +159,7 @@ class StatusBuilder:
         """
 
         self.set_status(
-            "Listo",
-            "green"
+            "Estado: Listo",
+            palette.STATUS_IDLE
         )
         
