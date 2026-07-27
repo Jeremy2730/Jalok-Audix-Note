@@ -21,6 +21,8 @@ No contiene lógica de negocio.
 import uuid
 import wave
 
+from collections import deque
+
 import numpy as np
 import sounddevice as sd
 
@@ -28,7 +30,9 @@ from ..config.settings import (
     SAMPLE_RATE,
     AUDIO_CHANNELS,
     AUDIO_DTYPE,
-    MIC_DEVICE
+    MIC_DEVICE,
+    STREAM_BLOCKSIZE,
+    RING_BUFFER_CHUNKS
 )
 
 
@@ -55,9 +59,9 @@ class MicListener:
         # Stream del micrófono
         self.stream = None
 
-        # Buffer circular (todavía no se utiliza)
-        # Mantendrá los últimos segundos de audio.
-        self.ring_buffer = []
+        # Buffer circular que conserva los últimos
+        # fragmentos de audio recibidos.
+        self.ring_buffer = deque(maxlen=RING_BUFFER_CHUNKS)
 
         # Buffer de la grabación actual.
         # Aquí se almacenará el audio que realmente
@@ -82,7 +86,12 @@ class MicListener:
 
             return
 
+        # Limpiamos la grabación anterior
         self.recording_buffer.clear()
+
+        # Copiamos los últimos segundos capturados
+        # antes de comenzar la nueva grabación.
+        self.recording_buffer.extend(self.ring_buffer)
 
         self.paused = False
 
@@ -91,14 +100,13 @@ class MicListener:
             channels=AUDIO_CHANNELS,
             dtype=AUDIO_DTYPE,
             device=self.device,
+            blocksize=STREAM_BLOCKSIZE,
             callback=self._audio_callback
         )
 
         self.stream.start()
 
         self.recording = True
-
-        print("🔴 Grabando...")
 
 
     def pause(self):
@@ -198,11 +206,16 @@ class MicListener:
         if status:
             print(status)
 
+        chunk = indata.copy()
+
+        # Siempre actualizar el historial
+        self.ring_buffer.append(chunk)
+
+        # Si está pausado no grabamos
         if self.paused:
             return
 
-        chunk = indata.copy()
-
+        # Sólo la grabación activa entra aquí
         self.recording_buffer.append(chunk)
 
 

@@ -35,3 +35,13 @@ AUDIO_CHANNELS = 1
 AUDIO_DTYPE = "int16"
 
 MIC_DEVICE = None
+
+
+# ==========================================================
+# STREAMING
+# ==========================================================
+
+
+STREAM_BLOCKSIZE = 1600
+
+RING_BUFFER_CHUNKS = 50
