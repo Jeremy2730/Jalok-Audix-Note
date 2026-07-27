@@ -24,6 +24,7 @@ AudixPanel.
 """
 
 import customtkinter as ctk
+from audix_app.ui_theme import dimensions, fonts, palette
 
 
 class EditorBuilder:
@@ -94,16 +95,19 @@ class EditorBuilder:
 
         self.panel.editor_toolbar = ctk.CTkFrame(
             self.panel.transcription_frame,
-            height=42,
-            fg_color="transparent"
+            fg_color=palette.SURFACE,
+            corner_radius=dimensions.TOOLBAR_RADIUS
         )
 
         self.panel.editor_toolbar.grid(
             row=0,
             column=0,
             sticky="ew",
-            padx=10,
-            pady=(10, 5)
+            padx=dimensions.EDITOR_PADDING,
+            pady=(
+                dimensions.SPACING_MD,
+                dimensions.SPACING_SM
+            )
         )
 
         self.panel.editor_toolbar.grid_columnconfigure(
@@ -115,14 +119,16 @@ class EditorBuilder:
             self.panel.editor_toolbar,
             text="Estado: Listo",
             anchor="w",
-            font=("Segoe UI", 13),
+            font=fonts.STATUS,
+            text_color=palette.TEXT_PRIMARY
         )
 
         self.panel.status_label.grid(
             row=0,
             column=0,
             sticky="w",
-            padx=(5, 0)
+            padx=dimensions.SPACING_XS,
+            pady=dimensions.SPACING_SM  
         )
 
 
@@ -139,15 +145,27 @@ class EditorBuilder:
 
         self.panel.transcription_box = ctk.CTkTextbox(
             self.panel.transcription_frame,
-            font=("Segoe UI", 14)
+
+            font=fonts.EDITOR,
+
+            fg_color=palette.EDITOR_BACKGROUND,
+
+            text_color=palette.EDITOR_TEXT,
+
+            border_color=palette.BORDER,
+
+            border_width=dimensions.EDITOR_BORDER_WIDTH
         )
 
         self.panel.transcription_box.grid(
             row=1,
             column=0,
             sticky="nsew",
-            padx=10,
-            pady=(0, 10)
+            padx=dimensions.EDITOR_PADDING,
+            pady=(
+                0,
+                dimensions.EDITOR_PADDING
+            )
         )
 
 
@@ -171,8 +189,8 @@ class EditorBuilder:
             relx=1.0,
             rely=1.0,
             anchor="se",
-            x=-12,
-            y=-12
+            x=-dimensions.OVERLAY_OFFSET,
+            y=-dimensions.OVERLAY_OFFSET
         )
 
 
@@ -244,15 +262,27 @@ class EditorBuilder:
 
         self.panel.copy_button = ctk.CTkButton(
             self.panel.editor_toolbar,
+
             text="📋",
-            width=36
+
+            width=dimensions.TOOLBAR_BUTTON_SIZE,
+            height=dimensions.TOOLBAR_BUTTON_SIZE,
+
+            fg_color=palette.BUTTON_PRIMARY,
+            hover_color=palette.BUTTON_PRIMARY_HOVER,
+
+            text_color=palette.BUTTON_TEXT,
+
+            corner_radius=dimensions.TOOLBAR_BUTTON_RADIUS,
+
+            font=fonts.BUTTON
         )
 
         self.panel.copy_button.grid(
             row=0,
             column=1,
-            padx=(0, 5),
-            pady=5
+            padx=(0, dimensions.SPACING_XS),
+            pady=dimensions.SPACING_XS
         )
 
 
@@ -260,15 +290,27 @@ class EditorBuilder:
 
         self.panel.save_button = ctk.CTkButton(
             self.panel.editor_toolbar,
+
             text="💾",
-            width=36
+
+            width=dimensions.TOOLBAR_BUTTON_SIZE,
+            height=dimensions.TOOLBAR_BUTTON_SIZE,
+
+            fg_color=palette.BUTTON_PRIMARY,
+            hover_color=palette.BUTTON_PRIMARY_HOVER,
+
+            text_color=palette.BUTTON_TEXT,
+
+            corner_radius=dimensions.TOOLBAR_BUTTON_RADIUS,
+
+            font=fonts.BUTTON
         )
 
         self.panel.save_button.grid(
             row=0,
             column=2,
-            padx=(0,5),
-            pady=5
+            padx=(0, dimensions.SPACING_XS),
+            pady=dimensions.SPACING_XS
         )
 
 
@@ -286,8 +328,18 @@ class EditorBuilder:
         self.panel.clear_button = ctk.CTkButton(
             self.panel.editor_overlay,
             text="✕",
-            width=36,
-            height=36
+
+            width=dimensions.TOOLBAR_BUTTON_SIZE,
+            height=dimensions.TOOLBAR_BUTTON_SIZE,
+
+            fg_color=palette.BUTTON_PRIMARY,
+            hover_color=palette.BUTTON_PRIMARY_HOVER,
+
+            text_color=palette.BUTTON_TEXT,
+
+            corner_radius=dimensions.TOOLBAR_BUTTON_RADIUS,
+
+            font=fonts.BUTTON
         )
 
         self.panel.clear_button.pack()

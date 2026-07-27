@@ -30,7 +30,6 @@ AudixPanel y AudixController.
 """
 
 import customtkinter as ctk
-
 from audix_app.ui_theme import (
     palette,
     fonts,
@@ -109,18 +108,18 @@ class ControlsBuilder:
 
     def _create_pause_button(self):
 
-        """
-        Crea el botón de pausa.
-        """
-
         self.panel.pause_button = ctk.CTkButton(
             self.panel.controls_frame,
             text="⏸",
-            width=dimensions.SECONDARY_BUTTON_SIZE,
-            height=dimensions.SECONDARY_BUTTON_SIZE,
-            corner_radius=dimensions.SECONDARY_BUTTON_RADIUS,
-            fg_color=palette.BUTTON_SECONDARY,
-            hover_color=palette.BUTTON_SECONDARY_HOVER,
+
+            width=dimensions.PRIMARY_BUTTON_SIZE,
+            height=dimensions.PRIMARY_BUTTON_SIZE,
+
+            corner_radius=dimensions.PRIMARY_BUTTON_RADIUS,
+
+            fg_color=palette.BUTTON_PRIMARY,
+            hover_color=palette.BUTTON_PRIMARY_HOVER,
+
             text_color=palette.BUTTON_TEXT,
             font=fonts.BUTTON
         )
@@ -135,18 +134,18 @@ class ControlsBuilder:
 
     def _create_record_button(self):
 
-        """
-        Crea el botón de grabación.
-        """
-
         self.panel.record_button = ctk.CTkButton(
             self.panel.controls_frame,
             text="🎤",
+
             width=dimensions.PRIMARY_BUTTON_SIZE,
             height=dimensions.PRIMARY_BUTTON_SIZE,
+
             corner_radius=dimensions.PRIMARY_BUTTON_RADIUS,
+
             fg_color=palette.BUTTON_PRIMARY,
             hover_color=palette.BUTTON_PRIMARY_HOVER,
+
             text_color=palette.BUTTON_TEXT,
             font=fonts.BUTTON
         )
@@ -161,18 +160,18 @@ class ControlsBuilder:
 
     def _create_stop_button(self):
 
-        """
-        Crea el botón detener.
-        """
-
         self.panel.stop_button = ctk.CTkButton(
             self.panel.controls_frame,
             text="⏹",
-            width=dimensions.SECONDARY_BUTTON_SIZE,
-            height=dimensions.SECONDARY_BUTTON_SIZE,
-            corner_radius=dimensions.SECONDARY_BUTTON_RADIUS,
-            fg_color=palette.BUTTON_SECONDARY,
-            hover_color=palette.BUTTON_SECONDARY_HOVER,
+
+            width=dimensions.PRIMARY_BUTTON_SIZE,
+            height=dimensions.PRIMARY_BUTTON_SIZE,
+
+            corner_radius=dimensions.PRIMARY_BUTTON_RADIUS,
+
+            fg_color=palette.BUTTON_PRIMARY,
+            hover_color=palette.BUTTON_PRIMARY_HOVER,
+
             text_color=palette.BUTTON_TEXT,
             font=fonts.BUTTON
         )
@@ -183,7 +182,6 @@ class ControlsBuilder:
             padx=dimensions.SPACING_SM,
             pady=dimensions.SPACING_MD
         )
-
 
     # ==========================================================
     # API

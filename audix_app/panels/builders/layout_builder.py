@@ -23,6 +23,7 @@ por el resto de Builders.
 """
 
 import customtkinter as ctk
+from audix_app.ui_theme import dimensions, palette
 
 
 class LayoutBuilder:
@@ -82,22 +83,30 @@ class LayoutBuilder:
         """
 
         self.panel.transcription_frame = ctk.CTkFrame(
-            self.panel
+            self.panel,
+            fg_color=palette.SURFACE,
+            corner_radius=dimensions.PANEL_RADIUS
         )
 
         self.panel.timeline_frame = ctk.CTkFrame(
             self.panel,
-            height=45
+            fg_color=palette.PANEL,
+            height=dimensions.TIMELINE_FRAME_HEIGHT,
+            corner_radius=dimensions.PANEL_RADIUS
         )
 
         self.panel.controls_frame = ctk.CTkFrame(
             self.panel,
-            height=70
+            fg_color=palette.PANEL,
+            height=dimensions.CONTROLS_FRAME_HEIGHT,
+            corner_radius=dimensions.PANEL_RADIUS
         )
 
         self.panel.footer_frame = ctk.CTkFrame(
             self.panel,
-            height=30
+            fg_color=palette.SURFACE,
+            height=dimensions.FOOTER_FRAME_HEIGHT,
+            corner_radius=dimensions.PANEL_RADIUS
         )
 
 
@@ -116,32 +125,38 @@ class LayoutBuilder:
             row=0,
             column=0,
             sticky="nsew",
-            padx=10,
-            pady=5
+            padx=dimensions.FRAME_MARGIN,
+            pady=(0, dimensions.FRAME_SPACING_NORMAL)
         )
 
         self.panel.timeline_frame.grid(
             row=1,
             column=0,
             sticky="ew",
-            padx=10,
-            pady=(0, 5)
+            padx=dimensions.FRAME_MARGIN,
+            pady=(0, dimensions.FRAME_SPACING_NORMAL)
         )
 
         self.panel.controls_frame.grid(
             row=2,
             column=0,
             sticky="ew",
-            padx=10,
-            pady=(0, 5)
+            padx=dimensions.FRAME_MARGIN,
+            pady=(
+                dimensions.FRAME_SPACING_SMALL,
+                dimensions.FRAME_SPACING_NORMAL
+            )
         )
 
         self.panel.footer_frame.grid(
             row=3,
             column=0,
             sticky="ew",
-            padx=10,
-            pady=(0, 10)
+            padx=dimensions.FRAME_MARGIN,
+            pady=(
+                dimensions.FRAME_SPACING_SMALL,
+                dimensions.FRAME_SPACING_NORMAL
+            )
         )
 
 

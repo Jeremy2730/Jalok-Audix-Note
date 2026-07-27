@@ -93,3 +93,13 @@ gui          Audix
 ├────────────────────────────────────────────┤
 │ Footer                                     │
 └────────────────────────────────────────────┘
+
+
+
+tools/
+│
+├── build_icons.py        # Convierte SVG → PNG
+├── build_release.py      # Genera versión distribuible
+├── clean_project.py      # Limpia cachés y temporales
+├── generate_docs.py      # Genera documentación
+└── backup_notes.py       # Respaldo de notas

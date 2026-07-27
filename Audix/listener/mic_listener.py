@@ -52,8 +52,19 @@ class MicListener:
         self.samplerate = samplerate
         self.device = device
 
+        # Stream del micrófono
         self.stream = None
-        self.frames = []
+
+        # Buffer circular (todavía no se utiliza)
+        # Mantendrá los últimos segundos de audio.
+        self.ring_buffer = []
+
+        # Buffer de la grabación actual.
+        # Aquí se almacenará el audio que realmente
+        # se exportará a Whisper.
+        self.recording_buffer = []
+
+        # Estado de la sesión
         self.recording = False
         self.paused = False
 
@@ -71,7 +82,7 @@ class MicListener:
 
             return
 
-        self.frames.clear()
+        self.recording_buffer.clear()
 
         self.paused = False
 
@@ -138,13 +149,16 @@ class MicListener:
 
     def save(self):
 
-        if not self.frames:
+        if not self.recording_buffer:
 
                 print("⚠ No hay audio para guardar.")
 
                 return None 
 
-        audio = np.concatenate(self.frames, axis=0)
+        audio = np.concatenate(
+            self.recording_buffer,
+            axis=0
+        )
 
         audio = audio.astype(np.float32)
 
@@ -172,6 +186,7 @@ class MicListener:
     # MÉTODOS PRIVADOS
     # ======================================================
 
+
     def _audio_callback(
         self,
         indata,
@@ -186,7 +201,9 @@ class MicListener:
         if self.paused:
             return
 
-        self.frames.append(indata.copy())
+        chunk = indata.copy()
+
+        self.recording_buffer.append(chunk)
 
 
     # ======================================================
@@ -211,35 +228,31 @@ class MicListener:
 # ==========================================================
 
 """
-                 AudixCore
-                     │
-             Usuario pulsa G
-                     │
-                     ▼
-          MicListener.start()
-                     │
-             InputStream abierto
-                     │
-        Audio recibido continuamente
-                     │
-             Usuario pulsa G
-                     │
-                     ▼
-          MicListener.stop()
-                     │
-             InputStream cerrado
-                     │
-                     ▼
-          MicListener.save()
-                     │
-                     ▼
-              temp_audio.wav
-                     │
-                     ▼
-          STTEngine.transcribe()
-                     │
-                     ▼
-              NotesStorage.save()
+                Usuario
+                   │
+                   ▼
+           AudixController
+                   │
+                   ▼
+              MicListener
+                   │
+         ┌─────────┴─────────┐
+         │                   │
+         ▼                   ▼
+   InputStream         Ring Buffer
+         │                   │
+         └─────────┬─────────┘
+                   │
+                   ▼
+          Recording Buffer
+                   │
+         ┌─────────┼──────────┐
+         │         │          │
+         ▼         ▼          ▼
+      Pause     Resume      Stop
+         │                    │
+         ▼                    ▼
+     Segmento WAV      Segmento Final
 
 
 -------estructura final-------

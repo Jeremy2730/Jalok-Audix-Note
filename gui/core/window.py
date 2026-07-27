@@ -85,6 +85,11 @@ class MainWindow:
             resizable
         )
 
+        # Color de fondo de la ventana principal
+        self._root.configure(
+            fg_color="#171A20"
+        )
+
         if icon_path:
             try:
                 self._root.iconbitmap(icon_path)

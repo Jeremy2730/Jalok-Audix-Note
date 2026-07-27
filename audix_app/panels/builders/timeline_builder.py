@@ -152,9 +152,9 @@ class TimelineBuilder:
             sticky="ew",
             padx=(
                 0,
-                dimensions.SPACING_MD
+                dimensions.TIMELINE_PADDING
             ),
-            pady=dimensions.SPACING_SM
+            pady=dimensions.TIMELINE_VERTICAL_PADDING
         )
 
         self.panel.timeline_progress.set(0)
@@ -210,10 +210,10 @@ class TimelineBuilder:
             row=0,
             column=0,
             padx=(
-                dimensions.SPACING_MD,
-                dimensions.SPACING_MD
+                dimensions.TIMELINE_PADDING,
+                dimensions.TIMELINE_PADDING
             ),
-            pady=dimensions.SPACING_SM,
+            pady=dimensions.TIMELINE_VERTICAL_PADDING,
             sticky="w"
         )
 
